@@ -1,0 +1,51 @@
+[project]
+name = "pytorch_installation"
+version = "0.1.0"
+requires-python = ">=3.12.0,<3.13.0"  # Pin Python version to 3.12.x for predictable package resolution & long-term compatibility
+dependencies = [
+    "numpy",  # Prevents 'Failed to initialize NumPy' warning when importing torch
+]
+
+# Reference compatibility matrix: https://github.com/pytorch/pytorch/blob/main/RELEASE.md#release-compatibility-matrix
+[project.optional-dependencies]
+cu121 = [
+  "torch>=2.4.0,<2.5.0",  # Use for older GPUS: Pascal(RTX 10x0, P100), Volta(V100), Turing(RTX 20x0), Ampere (RTX 30x0, RTX Ax000, A100, Jetson Orin)
+]
+cu128 = [
+  "torch>=2.8.0,<2.9.0",  # Use for newer GPUS: Ada (RTX 40x0, RTX x000 Ada), Hopper (H100), Blackwell (RTX 50x0, RTX PRO x000 Blackwell, B100, Jetson Thor)
+]
+cpu = [
+  "torch>=2.9.0",  # Use for CPU-only installations
+]
+
+[tool.uv]
+conflicts = [
+  [
+    { extra = "cu121" },
+    { extra = "cu128" },
+    { extra = "cpu" },
+  ],
+]
+
+# Reference uv setup for torch: https://docs.astral.sh/uv/guides/integration/pytorch/
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu121", extra = "cu121" },
+  { index = "pytorch-cu128", extra = "cu128" },
+  { index = "pytorch-cpu", extra = "cpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
