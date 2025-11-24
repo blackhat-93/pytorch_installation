@@ -4,6 +4,8 @@
 
 This repo helps you answer: *What do I do now?* 🧐
 
+![Version dependency graph](version_dependency_graph.png)
+
 ## Quick Start
 
 1. **📊 Review the dependency graph**: Open `version_dependency_graph.pdf` and explore the version dependencies. Click hyperlinks for detailed explanations.
