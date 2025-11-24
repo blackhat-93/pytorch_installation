@@ -29,3 +29,9 @@ This repo helps you answer: *What do I do now?* 🧐
 - 🔍 Review the error messages
 - 🔧 Double-check your system-wide CUDA driver and CUDA toolkit installation
 - 😔 If you ended up with an unsatisfiable graph, my condolences... but at least you can now quit in peace!
+
+## References 📚
+
+- **🔌 CUDA ↔ GPU**: [Compatibility Matrix](https://en.wikipedia.org/wiki/CUDA#GPUs_supported)
+- **⚙️ CUDA ↔ Driver**: [Compatibility Matrix](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#id6)
+- **🔥 CUDA ↔ PyTorch ↔ Python**: [Compatibility Matrix](https://github.com/pytorch/pytorch/blob/main/RELEASE.md#pytorch-cuda-support-matrix)
